@@ -75,6 +75,20 @@ jq '
     | .components.schemas.Table.properties.filter = {
         "$ref": "#/components/schemas/FormulaDetail"
     }
+    # Workaround: progenitor turns mutation result allOf wrappers into empty enums.
+    | .components.schemas.DocumentMutateResponse as $mutation
+    | .components.schemas[] |= if .allOf[0]["$ref"] == "#/components/schemas/DocumentMutateResponse" then
+        .allOf[1] as $result
+        | del(.allOf)
+        + {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ($mutation.required + ($result.required // [])),
+            "properties": ($mutation.properties + $result.properties)
+        }
+    else
+        .
+    end
     # Workaround: progenitor turns column-format allOf wrappers into empty enums.
     | .components.schemas.SimpleColumnFormat.properties.type = column_format_type([
         "text",
@@ -405,9 +419,5 @@ $SDF "for Client {" "for RawClient {" $GEN
 $SDF "for &Client {" "for &RawClient {" $GEN
 $SDF "pub use super::Client;" "pub use super::RawClient;" $GEN
 
-# `fix` must be executed before `fix:type`
 mise run fix
-mise run fix:type "pub enum PushButtonResult" snippets/PushButtonResult "$GEN"
-mise run fix:type "pub enum RowsDeleteResult" snippets/RowsDeleteResult "$GEN"
-mise run fix:type "pub enum RowDeleteResult" snippets/RowDeleteResult "$GEN"
 mise run test

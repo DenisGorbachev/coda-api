@@ -14442,9 +14442,7 @@ pub mod types {
     ///  ],
     ///  "properties": {
     ///    "assetId": {
-    ///      "description": "The asset id of the Pack's image, returned by
-    /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-    /// endpoint.",
+    ///      "description": "The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.",
     ///      "type": "string"
     ///    },
     ///    "filename": {
@@ -14467,9 +14465,7 @@ pub mod types {
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
     pub struct ImageFileForUpdatePackRequest {
-        ///The asset id of the Pack's image, returned by
-        /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-        /// endpoint.
+        ///The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.
         #[serde(rename = "assetId")]
         pub asset_id: ::std::string::String,
         ///The filename for the image.
@@ -36362,41 +36358,49 @@ pub mod types {
         }
     }
 
-    ///`PageContentDeleteResult`
+    ///The result of a page content deletion.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a page content deletion.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "id"
-    ///      ],
-    ///      "properties": {
-    ///        "id": {
-    ///          "description": "ID of the page whose content was deleted.",
-    ///          "examples": [
-    ///            "canvas-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "id",
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "id": {
+    ///      "description": "ID of the page whose content was deleted.",
+    ///      "examples": [
+    ///        "canvas-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "PageContentDeleteResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum PageContentDeleteResult {}
+    pub struct PageContentDeleteResult {
+        ///ID of the page whose content was deleted.
+        pub id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///Status of a page content export.
     ///
     /// <details><summary>JSON schema</summary>
@@ -37672,76 +37676,92 @@ pub mod types {
         }
     }
 
-    ///`PageCreateResult`
+    ///The result of a page creation.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a page creation.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "id"
-    ///      ],
-    ///      "properties": {
-    ///        "id": {
-    ///          "description": "ID of the created page.",
-    ///          "examples": [
-    ///            "canvas-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "id",
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "id": {
+    ///      "description": "ID of the created page.",
+    ///      "examples": [
+    ///        "canvas-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "PageCreateResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum PageCreateResult {}
-    ///`PageDeleteResult`
+    pub struct PageCreateResult {
+        ///ID of the created page.
+        pub id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
+    ///The result of a page deletion.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a page deletion.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "id"
-    ///      ],
-    ///      "properties": {
-    ///        "id": {
-    ///          "description": "ID of the page to be deleted.",
-    ///          "examples": [
-    ///            "canvas-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "id",
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "id": {
+    ///      "description": "ID of the page to be deleted.",
+    ///      "examples": [
+    ///        "canvas-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "PageDeleteResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum PageDeleteResult {}
+    pub struct PageDeleteResult {
+        ///ID of the page to be deleted.
+        pub id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///Render mode for a page using the Embed page type.
     ///
     /// <details><summary>JSON schema</summary>
@@ -38397,41 +38417,49 @@ pub mod types {
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
     #[serde(deny_unknown_fields)]
     pub enum PageUpdateContentUpdate {}
-    ///`PageUpdateResult`
+    ///The result of a page update.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a page update.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "id"
-    ///      ],
-    ///      "properties": {
-    ///        "id": {
-    ///          "description": "ID of the updated page.",
-    ///          "examples": [
-    ///            "canvas-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "id",
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "id": {
+    ///      "description": "ID of the updated page.",
+    ///      "examples": [
+    ///        "canvas-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "PageUpdateResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum PageUpdateResult {}
+    pub struct PageUpdateResult {
+        ///ID of the updated page.
+        pub id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///Workspace feature set excluding free.
     ///
     /// <details><summary>JSON schema</summary>
@@ -39152,29 +39180,39 @@ pub mod types {
         pub status_message: ::std::string::String,
     }
 
-    ///`PublishResult`
+    ///The result of publishing a doc.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of publishing a doc.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "PublishResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum PublishResult {}
+    pub struct PublishResult {
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///Info about a publishing category
     ///
     /// <details><summary>JSON schema</summary>
@@ -39283,56 +39321,61 @@ pub mod types {
         pub status_message: ::std::string::String,
     }
 
-    ///`PushButtonResult`
+    ///The result of a push button.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a push button.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "columnId",
-    ///        "rowId"
-    ///      ],
-    ///      "properties": {
-    ///        "columnId": {
-    ///          "description": "ID of the column where the button exists.",
-    ///          "examples": [
-    ///            "i-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        },
-    ///        "rowId": {
-    ///          "description": "ID of the row where the button exists.",
-    ///          "examples": [
-    ///            "i-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "columnId",
+    ///    "requestId",
+    ///    "rowId"
     ///  ],
+    ///  "properties": {
+    ///    "columnId": {
+    ///      "description": "ID of the column where the button exists.",
+    ///      "examples": [
+    ///        "i-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "rowId": {
+    ///      "description": "ID of the row where the button exists.",
+    ///      "examples": [
+    ///        "i-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "PushButtonResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
     pub struct PushButtonResult {
-        #[serde(rename = "rowId")]
-        pub row_id: String,
+        ///ID of the column where the button exists.
         #[serde(rename = "columnId")]
-        pub column_id: String,
+        pub column_id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
         #[serde(rename = "requestId")]
-        pub request_id: String,
+        pub request_id: ::std::string::String,
+        ///ID of the row where the button exists.
+        #[serde(rename = "rowId")]
+        pub row_id: ::std::string::String,
     }
+
     ///Format of a column that refers to another table.
     ///
     /// <details><summary>JSON schema</summary>
@@ -39992,45 +40035,49 @@ pub mod types {
         pub values: ::std::collections::HashMap<::std::string::String, CellValue>,
     }
 
-    ///`RowDeleteResult`
+    ///The result of a row deletion.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a row deletion.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "id"
-    ///      ],
-    ///      "properties": {
-    ///        "id": {
-    ///          "description": "ID of the row to be deleted.",
-    ///          "examples": [
-    ///            "i-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "id",
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "id": {
+    ///      "description": "ID of the row to be deleted.",
+    ///      "examples": [
+    ///        "i-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "RowDeleteResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
     pub struct RowDeleteResult {
-        pub id: String,
+        ///ID of the row to be deleted.
+        pub id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
         #[serde(rename = "requestId")]
-        pub request_id: String,
+        pub request_id: ::std::string::String,
     }
+
     ///Details about a row.
     ///
     /// <details><summary>JSON schema</summary>
@@ -40412,41 +40459,49 @@ pub mod types {
         pub row: RowEdit,
     }
 
-    ///`RowUpdateResult`
+    ///The result of a row update.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a row update.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "id"
-    ///      ],
-    ///      "properties": {
-    ///        "id": {
-    ///          "description": "ID of the updated row.",
-    ///          "examples": [
-    ///            "i-tuVwxYz"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "id",
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "id": {
+    ///      "description": "ID of the updated row.",
+    ///      "examples": [
+    ///        "i-tuVwxYz"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "RowUpdateResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum RowUpdateResult {}
+    pub struct RowUpdateResult {
+        ///ID of the updated row.
+        pub id: ::std::string::String,
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///`RowValue`
     ///
     /// <details><summary>JSON schema</summary>
@@ -40571,52 +40626,56 @@ pub mod types {
         pub row_ids: ::std::vec::Vec<::std::string::String>,
     }
 
-    ///`RowsDeleteResult`
+    ///The result of a rows delete operation.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a rows delete operation.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "required": [
-    ///        "rowIds"
-    ///      ],
-    ///      "properties": {
-    ///        "rowIds": {
-    ///          "description": "Row IDs to delete.",
-    ///          "examples": [
-    ///            [
-    ///              "i-bCdeFgh",
-    ///              "i-CdEfgHi"
-    ///            ]
-    ///          ],
-    ///          "type": "array",
-    ///          "items": {
-    ///            "type": "string"
-    ///          }
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "requestId",
+    ///    "rowIds"
     ///  ],
+    ///  "properties": {
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    },
+    ///    "rowIds": {
+    ///      "description": "Row IDs to delete.",
+    ///      "examples": [
+    ///        [
+    ///          "i-bCdeFgh",
+    ///          "i-CdEfgHi"
+    ///        ]
+    ///      ],
+    ///      "type": "array",
+    ///      "items": {
+    ///        "type": "string"
+    ///      }
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "RowsDeleteResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
     pub struct RowsDeleteResult {
-        #[serde(rename = "rowIds")]
-        pub row_ids: Vec<String>,
+        ///An arbitrary unique identifier for this request.
         #[serde(rename = "requestId")]
-        pub request_id: String,
+        pub request_id: ::std::string::String,
+        ///Row IDs to delete.
+        #[serde(rename = "rowIds")]
+        pub row_ids: ::std::vec::Vec<::std::string::String>,
     }
+
     ///Determines how the rows returned are sorted
     ///
     /// <details><summary>JSON schema</summary>
@@ -40739,45 +40798,57 @@ pub mod types {
         pub rows: ::std::vec::Vec<RowEdit>,
     }
 
-    ///`RowsUpsertResult`
+    ///The result of a rows insert/upsert operation.
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of a rows insert/upsert operation.",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "addedRowIds": {
-    ///          "description": "Row IDs for rows that will be added. Only
-    /// applicable when keyColumns is not set or empty.",
-    ///          "examples": [
-    ///            [
-    ///              "i-bCdeFgh",
-    ///              "i-CdEfgHi"
-    ///            ]
-    ///          ],
-    ///          "type": "array",
-    ///          "items": {
-    ///            "type": "string"
-    ///          }
-    ///        }
-    ///      },
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "addedRowIds": {
+    ///      "description": "Row IDs for rows that will be added. Only
+    /// applicable when keyColumns is not set or empty.",
+    ///      "examples": [
+    ///        [
+    ///          "i-bCdeFgh",
+    ///          "i-CdEfgHi"
+    ///        ]
+    ///      ],
+    ///      "type": "array",
+    ///      "items": {
+    ///        "type": "string"
+    ///      }
+    ///    },
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "RowsUpsertResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum RowsUpsertResult {}
+    pub struct RowsUpsertResult {
+        ///Row IDs for rows that will be added. Only applicable when keyColumns
+        /// is not set or empty.
+        #[serde(rename = "addedRowIds", default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+        pub added_row_ids: ::std::vec::Vec<::std::string::String>,
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///A Coda result or entity expressed as a primitive type.
     ///
     /// <details><summary>JSON schema</summary>
@@ -44089,9 +44160,7 @@ pub mod types {
     ///      ],
     ///      "properties": {
     ///        "assetId": {
-    ///          "description": "The asset id of the Pack's image, returned by
-    /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-    /// endpoint.",
+    ///          "description": "The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.",
     ///          "type": "string"
     ///        },
     ///        "filename": {
@@ -44141,9 +44210,7 @@ pub mod types {
     ///      ],
     ///      "properties": {
     ///        "assetId": {
-    ///          "description": "The asset id of the Pack's image, returned by
-    /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-    /// endpoint.",
+    ///          "description": "The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.",
     ///          "type": "string"
     ///        },
     ///        "filename": {
@@ -44524,9 +44591,7 @@ pub mod types {
     ///  ],
     ///  "properties": {
     ///    "assetId": {
-    ///      "description": "The asset id of the Pack's image, returned by
-    /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-    /// endpoint.",
+    ///      "description": "The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.",
     ///      "type": "string"
     ///    },
     ///    "filename": {
@@ -44549,9 +44614,7 @@ pub mod types {
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
     pub struct UpdatePackRequestCover {
-        ///The asset id of the Pack's image, returned by
-        /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-        /// endpoint.
+        ///The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.
         #[serde(rename = "assetId")]
         pub asset_id: ::std::string::String,
         ///The filename for the image.
@@ -44650,9 +44713,7 @@ pub mod types {
     ///  ],
     ///  "properties": {
     ///    "assetId": {
-    ///      "description": "The asset id of the Pack's image, returned by
-    /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-    /// endpoint.",
+    ///      "description": "The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.",
     ///      "type": "string"
     ///    },
     ///    "filename": {
@@ -44675,9 +44736,7 @@ pub mod types {
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
     pub struct UpdatePackRequestLogo {
-        ///The asset id of the Pack's image, returned by
-        /// [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete)
-        /// endpoint.
+        ///The asset id of the Pack's image, returned by [`#PackAssetUploadComplete`](#operation/packAssetUploadComplete) endpoint.
         #[serde(rename = "assetId")]
         pub asset_id: ::std::string::String,
         ///The filename for the image.
@@ -46372,29 +46431,39 @@ pub mod types {
         }
     }
 
-    ///`WebhookTriggerResult`
+    ///The result of triggering a webhook
     ///
     /// <details><summary>JSON schema</summary>
     ///
     /// ```json
     ///{
     ///  "description": "The result of triggering a webhook",
-    ///  "allOf": [
-    ///    {
-    ///      "$ref": "#/components/schemas/DocumentMutateResponse"
-    ///    },
-    ///    {
-    ///      "type": "object",
-    ///      "additionalProperties": false
-    ///    }
+    ///  "type": "object",
+    ///  "required": [
+    ///    "requestId"
     ///  ],
+    ///  "properties": {
+    ///    "requestId": {
+    ///      "description": "An arbitrary unique identifier for this request.",
+    ///      "examples": [
+    ///        "abc-123-def-456"
+    ///      ],
+    ///      "type": "string"
+    ///    }
+    ///  },
+    ///  "additionalProperties": false,
     ///  "x-schema-name": "WebhookTriggerResult"
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     #[serde(deny_unknown_fields)]
-    pub enum WebhookTriggerResult {}
+    pub struct WebhookTriggerResult {
+        ///An arbitrary unique identifier for this request.
+        #[serde(rename = "requestId")]
+        pub request_id: ::std::string::String,
+    }
+
     ///An HTTP error resulting from an unsuccessful request.
     ///
     /// <details><summary>JSON schema</summary>
@@ -47363,8 +47432,7 @@ pub mod types {
 /// standard 200, indicating that the edit has been accepted and queued for
 /// processing. This generally takes a few seconds, and the edit may fail if
 /// invalid. Each such edit will return a `requestId` in the response, and you
-/// can pass this `requestId` to the [`#getMutationStatus`](#operation/
-/// getMutationStatus) endpoint to find out if it has been applied.
+/// can pass this `requestId` to the [`#getMutationStatus`](#operation/getMutationStatus) endpoint to find out if it has been applied.
 ///
 ///Similarly, when you get doc data from the API (rows, pages, columns, etc),
 /// the data you receive comes from the most recent "snapshot" of the doc, which
@@ -47458,9 +47526,8 @@ pub mod types {
 ///#### Postman collection
 ///
 ///To get started with prototyping the API quickly in Postman, you can use one
-/// of links above to import the Coda API into a collection. You'll then need to
-/// set the [appropriate header](#section/Authentication) and environment
-/// variables.
+/// of links above to import the Coda API into a collection. You'll then need to set the [appropriate header](#section/Authentication) and environment
+///variables.
 ///
 ///## Client libraries
 ///
@@ -47958,8 +48025,8 @@ impl RawClient {
     ///Search principals
     ///
     ///Searches for user and group principals matching the query that this doc
-    /// can be shared with. At most 20 results will be returned for both
-    /// users and groups. If no query is given then no results are returned.
+    /// can be shared with. At most 20 results will be returned for both users
+    /// and groups. If no query is given then no results are returned.
     ///
     ///
     ///Sends a `GET` request to `/docs/{docId}/acl/principals/search`

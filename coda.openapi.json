@@ -8934,16 +8934,18 @@
       "PublishResult": {
         "x-schema-name": "PublishResult",
         "description": "The result of publishing a doc.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {}
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           }
-        ]
+        }
       },
       "UnpublishResult": {
         "x-schema-name": "UnpublishResult",
@@ -9875,25 +9877,24 @@
       "PageCreateResult": {
         "x-schema-name": "PageCreateResult",
         "description": "The result of a page creation.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "id"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "ID of the created page.",
-                "example": "canvas-tuVwxYz"
-              }
-            }
+          "id": {
+            "type": "string",
+            "description": "ID of the created page.",
+            "example": "canvas-tuVwxYz"
           }
-        ]
+        }
       },
       "PageUpdate": {
         "x-schema-name": "PageUpdate",
@@ -9943,48 +9944,46 @@
       "PageUpdateResult": {
         "x-schema-name": "PageUpdateResult",
         "description": "The result of a page update.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "id"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "ID of the updated page.",
-                "example": "canvas-tuVwxYz"
-              }
-            }
+          "id": {
+            "type": "string",
+            "description": "ID of the updated page.",
+            "example": "canvas-tuVwxYz"
           }
-        ]
+        }
       },
       "PageDeleteResult": {
         "x-schema-name": "PageDeleteResult",
         "description": "The result of a page deletion.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "id"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "ID of the page to be deleted.",
-                "example": "canvas-tuVwxYz"
-              }
-            }
+          "id": {
+            "type": "string",
+            "description": "ID of the page to be deleted.",
+            "example": "canvas-tuVwxYz"
           }
-        ]
+        }
       },
       "PageContentDelete": {
         "x-schema-name": "PageContentDelete",
@@ -10008,25 +10007,24 @@
       "PageContentDeleteResult": {
         "x-schema-name": "PageContentDeleteResult",
         "description": "The result of a page content deletion.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "id"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "ID of the page whose content was deleted.",
-                "example": "canvas-tuVwxYz"
-              }
-            }
+          "id": {
+            "type": "string",
+            "description": "ID of the page whose content was deleted.",
+            "example": "canvas-tuVwxYz"
           }
-        ]
+        }
       },
       "PageContentInsertionMode": {
         "x-schema-name": "PageContentInsertionMode",
@@ -12244,31 +12242,30 @@
       "PushButtonResult": {
         "x-schema-name": "PushButtonResult",
         "description": "The result of a push button.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "rowId",
+          "columnId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "rowId",
-              "columnId"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "rowId": {
-                "type": "string",
-                "description": "ID of the row where the button exists.",
-                "example": "i-tuVwxYz"
-              },
-              "columnId": {
-                "type": "string",
-                "description": "ID of the column where the button exists.",
-                "example": "i-tuVwxYz"
-              }
-            }
+          "rowId": {
+            "type": "string",
+            "description": "ID of the row where the button exists.",
+            "example": "i-tuVwxYz"
+          },
+          "columnId": {
+            "type": "string",
+            "description": "ID of the column where the button exists.",
+            "example": "i-tuVwxYz"
           }
-        ]
+        }
       },
       "RowEdit": {
         "x-schema-name": "RowEdit",
@@ -12304,25 +12301,24 @@
       "RowUpdateResult": {
         "x-schema-name": "RowUpdateResult",
         "description": "The result of a row update.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "id"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "ID of the updated row.",
-                "example": "i-tuVwxYz"
-              }
-            }
+          "id": {
+            "type": "string",
+            "description": "ID of the updated row.",
+            "example": "i-tuVwxYz"
           }
-        ]
+        }
       },
       "RowsDelete": {
         "x-schema-name": "RowsDelete",
@@ -12349,31 +12345,30 @@
       "RowsDeleteResult": {
         "x-schema-name": "RowsDeleteResult",
         "description": "The result of a rows delete operation.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "rowIds"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "rowIds"
+          "rowIds": {
+            "description": "Row IDs to delete.",
+            "example": [
+              "i-bCdeFgh",
+              "i-CdEfgHi"
             ],
-            "additionalProperties": false,
-            "properties": {
-              "rowIds": {
-                "description": "Row IDs to delete.",
-                "example": [
-                  "i-bCdeFgh",
-                  "i-CdEfgHi"
-                ],
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
-        ]
+        }
       },
       "RowsUpsert": {
         "x-schema-name": "RowsUpsert",
@@ -12405,51 +12400,51 @@
       "RowsUpsertResult": {
         "x-schema-name": "RowsUpsertResult",
         "description": "The result of a rows insert/upsert operation.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "addedRowIds": {
-                "description": "Row IDs for rows that will be added. Only applicable when keyColumns is not set or empty.",
-                "example": [
-                  "i-bCdeFgh",
-                  "i-CdEfgHi"
-                ],
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
+          "addedRowIds": {
+            "description": "Row IDs for rows that will be added. Only applicable when keyColumns is not set or empty.",
+            "example": [
+              "i-bCdeFgh",
+              "i-CdEfgHi"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
-        ]
+        }
       },
       "RowDeleteResult": {
         "x-schema-name": "RowDeleteResult",
         "description": "The result of a row deletion.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "id"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           },
-          {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "ID of the row to be deleted.",
-                "example": "i-tuVwxYz"
-              }
-            }
+          "id": {
+            "type": "string",
+            "description": "ID of the row to be deleted.",
+            "example": "i-tuVwxYz"
           }
-        ]
+        }
       },
       "RowsSortBy": {
         "x-schema-name": "RowsSortBy",
@@ -13209,16 +13204,18 @@
       "WebhookTriggerResult": {
         "x-schema-name": "WebhookTriggerResult",
         "description": "The result of triggering a webhook",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DocumentMutateResponse"
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {}
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An arbitrary unique identifier for this request.",
+            "example": "abc-123-def-456"
           }
-        ]
+        }
       },
       "FolderReference": {
         "x-schema-name": "FolderReference",
