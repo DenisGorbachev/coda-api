@@ -1,0 +1,8 @@
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[serde(deny_unknown_fields)]
+    pub struct RowsDeleteResult {
+        #[serde(rename = "rowIds")]
+        pub row_ids: Vec<String>,
+        #[serde(rename = "requestId")]
+        pub request_id: String,
+    }

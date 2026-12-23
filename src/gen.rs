@@ -40605,9 +40605,14 @@ pub mod types {
     ///}
     /// ```
     /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
     #[serde(deny_unknown_fields)]
-    pub enum RowsDeleteResult {}
+    pub struct RowsDeleteResult {
+        #[serde(rename = "rowIds")]
+        pub row_ids: Vec<String>,
+        #[serde(rename = "requestId")]
+        pub request_id: String,
+    }
     ///Determines how the rows returned are sorted
     ///
     /// <details><summary>JSON schema</summary>

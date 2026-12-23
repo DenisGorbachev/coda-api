@@ -408,4 +408,5 @@ $SDF "pub use super::Client;" "pub use super::RawClient;" $GEN
 # `fix` must be executed before `fix:type`
 mise run fix
 mise run fix:type "pub enum PushButtonResult" snippets/PushButtonResult "$GEN"
+mise run fix:type "pub enum RowsDeleteResult" snippets/RowsDeleteResult "$GEN"
 mise run test
