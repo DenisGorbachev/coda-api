@@ -409,4 +409,5 @@ $SDF "pub use super::Client;" "pub use super::RawClient;" $GEN
 mise run fix
 mise run fix:type "pub enum PushButtonResult" snippets/PushButtonResult "$GEN"
 mise run fix:type "pub enum RowsDeleteResult" snippets/RowsDeleteResult "$GEN"
+mise run fix:type "pub enum RowDeleteResult" snippets/RowDeleteResult "$GEN"
 mise run test
